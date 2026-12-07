@@ -79,7 +79,7 @@ router.post(
     );
 
     // Integrate persona if provided (or use default)
-    let persona = null;
+    let persona;
     if (personaId) {
       persona = await getPersonaPack(userId, personaId);
     } else {

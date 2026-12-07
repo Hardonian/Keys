@@ -121,7 +121,7 @@ const generatePromptSchema = z.object({
       framework: z.enum(['express', 'fastify', 'nextjs']).optional(),
       database: z.enum(['postgresql', 'supabase', 'mongodb']).optional(),
       authMethod: z.enum(['jwt', 'oauth', 'session']).optional(),
-      variables: z.record(z.string()).optional(),
+      variables: z.record(z.string(), z.string()).optional(),
     })
     .optional(),
 });

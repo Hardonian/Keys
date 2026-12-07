@@ -87,7 +87,7 @@ function parsePersonaInput(input: string, format: 'json' | 'markdown' | 'auto'):
 
       return parsed as PersonaCanonical;
     } catch (error) {
-      throw new Error(`Invalid JSON: ${(error as Error).message}`);
+      throw new Error(`Invalid JSON: ${(error as Error).message}`, { cause: error });
     }
   } else {
     // Parse as Markdown

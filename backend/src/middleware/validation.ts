@@ -11,7 +11,7 @@ export function validateBody(schema: ZodSchema) {
       if (error instanceof ZodError) {
         next(
           new ValidationError('Validation failed', {
-            errors: error.errors.map((err) => ({
+            errors: error.issues.map((err) => ({
               path: err.path.join('.'),
               message: err.message,
             })),
@@ -24,16 +24,19 @@ export function validateBody(schema: ZodSchema) {
   };
 }
 
-export function validateQuery(schema: ZodSchema) {
+export function validateQuery<T>(schema: ZodSchema<T>) {
   return (req: Request, res: Response, next: NextFunction): void => {
     try {
-      req.query = schema.parse(req.query);
+      // Express 5 exposes query through a getter; retain parsed/coerced values.
+      Object.defineProperty(req, 'query', {
+        value: schema.parse(req.query), configurable: true, enumerable: true, writable: true,
+      });
       next();
     } catch (error) {
       if (error instanceof ZodError) {
         next(
           new ValidationError('Query validation failed', {
-            errors: error.errors.map((err) => ({
+            errors: error.issues.map((err) => ({
               path: err.path.join('.'),
               message: err.message,
             })),
@@ -46,7 +49,7 @@ export function validateQuery(schema: ZodSchema) {
   };
 }
 
-export function validateParams(schema: ZodSchema) {
+export function validateParams<T extends Request['params']>(schema: ZodSchema<T>) {
   return (req: Request, res: Response, next: NextFunction): void => {
     try {
       req.params = schema.parse(req.params);
@@ -55,7 +58,7 @@ export function validateParams(schema: ZodSchema) {
       if (error instanceof ZodError) {
         next(
           new ValidationError('Parameter validation failed', {
-            errors: error.errors.map((err) => ({
+            errors: error.issues.map((err) => ({
               path: err.path.join('.'),
               message: err.message,
             })),

@@ -43,7 +43,7 @@ router.post(
   validateParams(z.object({ templateId: z.string() })),
   validateBody(
     z.object({
-      customVariables: z.record(z.any()).optional(),
+      customVariables: z.record(z.string(), z.any()).optional(),
       customInstructions: z.string().optional(),
     })
   ),
@@ -96,9 +96,9 @@ router.post(
   validateParams(z.object({ templateId: z.string() })),
   validateBody(
     z.object({
-      customVariables: z.record(z.any()).optional(),
+      customVariables: z.record(z.string(), z.any()).optional(),
       customInstructions: z.string().optional(),
-      inputFilter: z.record(z.any()).optional(),
+      inputFilter: z.record(z.string(), z.any()).optional(),
       taskDescription: z.string().optional(),
     })
   ),
@@ -138,7 +138,7 @@ router.post(
   validateParams(z.object({ templateId: z.string() })),
   validateBody(
     z.object({
-      customVariables: z.record(z.any()).optional(),
+      customVariables: z.record(z.string(), z.any()).optional(),
       customInstructions: z.string().optional(),
     })
   ),
@@ -541,7 +541,7 @@ router.post(
       description: z.string().optional(),
       category: z.string(),
       templateIds: z.string().array(),
-      customVariables: z.record(z.any()).optional(),
+      customVariables: z.record(z.string(), z.any()).optional(),
       customInstructions: z.string().optional(),
     })
   ),
