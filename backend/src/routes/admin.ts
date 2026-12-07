@@ -421,14 +421,14 @@ const jobForgeEventSchema = z.object({
   tenantId: z.string().min(1),
   projectId: z.string().min(1),
   eventType: z.string().min(1),
-  payload: z.record(z.unknown()).default({}),
+  payload: z.record(z.string(), z.unknown()).default({}),
 });
 
 const jobForgeModuleSchema = z.object({
   tenantId: z.string().min(1),
   projectId: z.string().min(1),
   moduleId: z.string().min(1),
-  input: z.record(z.unknown()).default({}),
+  input: z.record(z.string(), z.unknown()).default({}),
 });
 
 const jobForgeReportQuerySchema = z.object({

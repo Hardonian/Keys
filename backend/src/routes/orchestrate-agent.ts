@@ -36,7 +36,7 @@ const orchestrateAgentSchema = z.object({
     systemPrompt: z.string().min(1),
     userPrompt: z.string().optional(),
     selectedAtomIds: z.array(z.string().uuid()).optional(),
-    context: z.record(z.any()).optional(),
+    context: z.record(z.string(), z.any()).optional(),
   }),
   taskIntent: z.string().optional(),
   naturalLanguageInput: z.string().min(1).max(10000),

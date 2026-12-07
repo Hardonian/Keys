@@ -25,7 +25,7 @@ export class JSONValidator {
       if (error instanceof z.ZodError) {
         return {
           valid: false,
-          errors: error.errors.map((e) => `${e.path.join('.')}: ${e.message}`),
+          errors: error.issues.map((e) => `${e.path.join('.')}: ${e.message}`),
         };
       }
       return {
@@ -69,7 +69,7 @@ export const commonSchemas = {
   positiveNumber: z.number().positive(),
   nonNegativeNumber: z.number().nonnegative(),
   dateString: z.string().datetime(),
-  jsonObject: z.record(z.any()),
+  jsonObject: z.record(z.string(), z.any()),
 };
 
 /**

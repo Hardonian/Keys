@@ -39,9 +39,9 @@ export class CapCutAdapter {
     }
   ): CapCutScriptBrief {
     // Extract content if it's structured
-    let hook = '';
-    let scriptText = '';
-    let cta = '';
+    let hook: string;
+    let scriptText: string;
+    let cta: string;
 
     if (typeof content === 'string') {
       // Parse from text

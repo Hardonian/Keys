@@ -5,7 +5,7 @@ export const createProfileSchema = z.object({
   name: z.string().min(1).max(100).optional(),
   role: z.enum(['founder', 'pm', 'staff_engineer', 'devops', 'cfo', 'investor']).optional(),
   vertical: z.enum(['software', 'agency', 'internal_tools', 'content', 'other']).optional(),
-  stack: z.record(z.boolean()).optional(),
+  stack: z.record(z.string(), z.boolean()).optional(),
   tone: z.enum(['playful', 'serious', 'technical', 'casual', 'balanced']).optional(),
   risk_tolerance: z.enum(['conservative', 'moderate', 'aggressive']).optional(),
   kpi_focus: z.enum(['velocity', 'reliability', 'growth', 'revenue', 'quality']).optional(),
@@ -61,7 +61,7 @@ export const feedbackSchema = z.object({
 export const webhookCodeRepoSchema = z.object({
   event: z.string(),
   repository: z.string(),
-  data: z.record(z.any()),
+  data: z.record(z.string(), z.any()),
 });
 
 // Query Parameter Schemas

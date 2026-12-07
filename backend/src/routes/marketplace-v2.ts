@@ -188,7 +188,7 @@ router.post(
     z.object({
       signal_type: z.enum(['role', 'tool_intent', 'problem_category', 'view', 'purchase']),
       signal_value: z.string(),
-      metadata: z.record(z.any()).optional(),
+      metadata: z.record(z.string(), z.any()).optional(),
     })
   ),
   asyncHandler(async (req: AuthenticatedRequest, res) => {
@@ -569,7 +569,7 @@ router.post(
       key_id: z.string().uuid().optional(),
       bundle_id: z.string().uuid().optional(),
       discovery_reason: z.string().optional(),
-      metadata: z.record(z.any()).optional(),
+      metadata: z.record(z.string(), z.any()).optional(),
     })
   ),
   asyncHandler(async (req: AuthenticatedRequest, res) => {
