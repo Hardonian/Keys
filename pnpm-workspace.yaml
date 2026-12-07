@@ -56,6 +56,13 @@ minimumReleaseAgeExclude:
   - vite@6.4.3
   - sharp@0.35.0
 overrides:
+  proxy-addr@>=2.0.0 <2.0.8: 2.0.8
+  body-parser@>=2.0.0 <2.4.0: 2.4.0
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.1
+  ws@>=8.0.0 <8.23.0: 8.23.0
+  qs@>=6.0.0 <6.16.1: 6.16.1
+  postcss-selector-parser@>=6.0.0 <6.1.5: 6.1.5
+  vite@>=8.0.0 <8.2.4: 8.2.4
   '@anthropic-ai/sdk@>=0.79.0 <0.91.1': ^0.91.1
   '@opentelemetry/core@<2.8.0': ^2.8.0
   '@xmldom/xmldom@<0.8.15': ^0.8.15

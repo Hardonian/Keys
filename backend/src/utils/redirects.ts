@@ -36,7 +36,7 @@ export function validateRedirectUrl(rawUrl: string, allowedOrigins: string[]): s
   try {
     parsedUrl = new URL(rawUrl);
   } catch (error) {
-    throw new Error('Redirect URL must be a valid absolute URL');
+    throw new Error('Redirect URL must be a valid absolute URL', { cause: error });
   }
 
   if (!allowedOrigins.includes(parsedUrl.origin)) {

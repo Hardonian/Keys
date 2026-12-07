@@ -10,9 +10,9 @@ export function initSentry(): void {
     dsn: process.env.SENTRY_DSN,
     environment: process.env.NODE_ENV || 'development',
     tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
-    profilesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
+    profileSessionSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
     integrations: [
-      new Sentry.Integrations.Http({ tracing: true }),
+      Sentry.httpIntegration(),
     ],
     beforeSend(event, _hint) {
       // Filter out sensitive data
