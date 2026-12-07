@@ -165,8 +165,8 @@ class JobForgeAdapter {
     mappingCount: number;
     sdkAvailable: boolean;
   }> {
-    let mappingConfigured = false;
-    let mappingCount = 0;
+    let mappingConfigured: boolean;
+    let mappingCount: number;
 
     try {
       const mappings = this.parseMappings();

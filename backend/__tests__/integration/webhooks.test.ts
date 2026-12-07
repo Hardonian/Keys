@@ -109,7 +109,7 @@ describe('Webhook Integration Tests', () => {
       const app = express();
       const receivedEvents: any[] = [];
 
-      app.post('/webhooks/supabase', async (req, res) => {
+      app.post('/webhooks/supabase', express.json(), async (req, res) => {
         receivedEvents.push(req.body);
         return res.status(200).json({ received: true });
       });
@@ -131,7 +131,7 @@ describe('Webhook Integration Tests', () => {
       const processedIds = new Set<string>();
 
       const app = express();
-      app.post('/webhooks/supabase', async (req, res) => {
+      app.post('/webhooks/supabase', express.json(), async (req, res) => {
         const webhookId = req.body.id || 'unknown';
 
         if (processedIds.has(webhookId)) {
