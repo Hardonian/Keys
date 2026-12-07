@@ -36,7 +36,7 @@ export function getVaultMasterKey(): Buffer {
 
     return masterKey;
   } catch (error) {
-    throw new Error('Failed to decode KEYS_VAULT_MASTER_KEY: must be valid base64-encoded 32 bytes');
+    throw new Error('Failed to decode KEYS_VAULT_MASTER_KEY: must be valid base64-encoded 32 bytes', { cause: error });
   }
 }
 
@@ -126,7 +126,7 @@ export function decrypt(
 
     return plaintext.toString('utf8');
   } catch (error) {
-    throw new Error('Decryption failed: data may be corrupted or tampered with');
+    throw new Error('Decryption failed: data may be corrupted or tampered with', { cause: error });
   }
 }
 

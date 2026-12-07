@@ -54,7 +54,7 @@ router.get(
  * Save user customization for a template
  */
 const customizeSchema = z.object({
-  customVariables: z.record(z.any()).optional(),
+  customVariables: z.record(z.string(), z.any()).optional(),
   customInstructions: z.string().optional(),
 });
 
@@ -89,7 +89,7 @@ router.post(
  * Update existing customization
  */
 const updateCustomizeSchema = z.object({
-  customVariables: z.record(z.any()).optional(),
+  customVariables: z.record(z.string(), z.any()).optional(),
   customInstructions: z.string().optional(),
   enabled: z.boolean().optional(),
 });

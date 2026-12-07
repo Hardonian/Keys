@@ -56,7 +56,7 @@ const ideContextSchema = z.object({
 const ideGenerateSchema = z.object({
   context: ideContextSchema,
   task: z.string().min(1),
-  vibeConfig: z.record(z.any()).optional(),
+  vibeConfig: z.record(z.string(), z.any()).optional(),
 });
 
 /**
